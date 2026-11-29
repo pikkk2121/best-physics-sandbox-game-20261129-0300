@@ -86,7 +86,7 @@ function addStatic(game, opts) {
   return b;
 }
 
-export function spawnPart(game, material, x, y, angle) {
+export function spawnPart(game, material, x, y, angle, counted = true) {
   const mat = MATERIALS[material];
   if (!mat) return null;
   if (game.partsLimit > 0 && game.partsUsed >= game.partsLimit) return null;
@@ -105,13 +105,17 @@ export function spawnPart(game, material, x, y, angle) {
     material,
     explosive: !!mat.explosive,
   });
+  // `counted` marks a player-placed part: only those count against the
+  // part limit, so erasing one refunds its slot. Scene props (the bridge
+  // starter planks, the challenge ball) are free and never count.
+  body.counted = counted;
   addBody(game.world, body);
-  game.partsUsed++;
+  if (counted) game.partsUsed++;
   game.undoStack.push({ type: 'spawn', body });
   return body;
 }
 
-export function spawnWrecker(game, anchorX, anchorY, startX, startY) {
+export function spawnWrecker(game, anchorX, anchorY, startX, startY, counted = true) {
   const mat = MATERIALS.wrecker;
   const body = createBody({
     id: game.world.nextId++,
@@ -124,10 +128,11 @@ export function spawnWrecker(game, anchorX, anchorY, startX, startY) {
     friction: mat.friction,
     material: 'wrecker',
   });
+  body.counted = counted;
   addBody(game.world, body);
   const length = Math.hypot(startX - anchorX, startY - anchorY);
   game.world.constraints.push({ anchorX, anchorY, length, body });
-  game.partsUsed++;
+  if (counted) game.partsUsed++;
   game.undoStack.push({ type: 'spawn', body });
   return body;
 }
@@ -136,6 +141,8 @@ export function deleteBody(game, body) {
   if (!body || body.isStatic) return false;
   game.world.constraints = game.world.constraints.filter((c) => c.body !== body);
   removeBody(game.world, body);
+  // Erasing a counted part refunds its slot; a free prop refunds nothing.
+  if (body.counted) game.partsUsed = Math.max(0, game.partsUsed - 1);
   game.undoStack.push({ type: 'delete', body });
   return true;
 }
@@ -146,10 +153,12 @@ export function undo(game) {
   if (action.type === 'spawn') {
     game.world.constraints = game.world.constraints.filter((c) => c.body !== action.body);
     removeBody(game.world, action.body);
-    game.partsUsed = Math.max(0, game.partsUsed - 1);
+    if (action.body.counted) game.partsUsed = Math.max(0, game.partsUsed - 1);
   } else if (action.type === 'delete') {
     addBody(game.world, action.body);
     action.body.dead = false;
+    // Undoing an erase puts the part back, so its slot is used again.
+    if (action.body.counted) game.partsUsed++;
   }
   return true;
 }
@@ -218,9 +227,10 @@ export function setupScene(game, mode) {
     game.goalZone = { x: cx + gap / 2 + 130, y: groundY - 160, w: 120, h: 80, label: 'GOAL' };
     game.ballSpawn = { x: cx - gap / 2 - 130, y: groundY - 190 };
     // Two starter planks resting flat on the ledges, showing where the
-    // bridge begins. They are free: the part count starts at 0.
-    spawnPart(game, 'wood', cx - gap / 2 - 130, groundY - 132, 0);
-    spawnPart(game, 'wood', cx + gap / 2 + 130, groundY - 132, 0);
+    // bridge begins. They are free: the part count starts at 0, and
+    // erasing one refunds nothing.
+    spawnPart(game, 'wood', cx - gap / 2 - 130, groundY - 132, 0, false);
+    spawnPart(game, 'wood', cx + gap / 2 + 130, groundY - 132, 0, false);
     game.partsUsed = 0; // starter planks are free
     game.undoStack.length = 0;
   } else if (mode === 'star') {

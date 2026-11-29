@@ -221,21 +221,19 @@ function doAction() {
     ch.ballRolled = true;
     ch.dropTime = performance.now();
     const s = game.ballSpawn;
-    const ball = spawnPart(game, 'ball', s.x, s.y, 0);
+    const ball = spawnPart(game, 'ball', s.x, s.y, 0, false);
     // The ball needs a real push to roll across: it starts on the left
     // ledge with rightward speed and keeps it over a flat bridge.
     if (ball) ball.vx = 550;
     ch.ball = ball;
-    game.partsUsed = Math.max(0, game.partsUsed - 1); // the ball is free
     actionBtn.disabled = true;
     updateHud();
   } else if (ch.id === 'star' && !ch.ballDropped) {
     ch.ballDropped = true;
     ch.dropTime = performance.now();
     const s = game.ballSpawn;
-    const ball = spawnPart(game, 'ball', s.x, s.y, 0);
+    const ball = spawnPart(game, 'ball', s.x, s.y, 0, false);
     ch.ball = ball;
-    game.partsUsed = Math.max(0, game.partsUsed - 1);
     actionBtn.disabled = true;
     updateHud();
   }
@@ -395,6 +393,9 @@ function applyShot(shot) {
     const cx = game.width / 2;
     spawnPart(game, 'metal', cx - 75, game.groundY - 130, 0);
     spawnPart(game, 'metal', cx + 75, game.groundY - 130, 0);
+    // The spawns raised partsUsed: refresh the HUD so the shot shows the
+    // true count ("Parts 2 / 8") instead of the stale "Parts 0 / 8".
+    updateHud();
     input.selected = 'wood';
     input.mouseX = cx + 120;
     input.mouseY = game.groundY - 170;
@@ -417,6 +418,9 @@ function applyShot(shot) {
     ch.stars = 3;
     ch.message = 'The crown is down!';
     game.score = 430;
+    // A real 1-ball win has spent a ball: show "Balls left 2", not the
+    // untouched 3 the staged scene would otherwise leave behind.
+    game.ballsLeft = 2;
     showBanner(true, 'Tower Takedown complete!', 'The crown is down! Score +300.', 3);
     updateHud();
   }

@@ -471,5 +471,16 @@ export function explode(world, x, y, radius, power) {
     b.vx += nx * impulse * b.invMass * 60;
     b.vy += (ny * impulse - 0.35 * impulse) * b.invMass * 60;
     b.angVel += (Math.random() - 0.5) * 6 * falloff;
+    // Keep the blast believable: uncapped, a light body could leave at
+    // ~8,000 px/s, which reads as cartoon, not weight. 3,000 px/s is
+    // still about twice the fastest thing in the game, and still throws
+    // the Barrel Blast star clean off its pedestal.
+    const speed = Math.hypot(b.vx, b.vy);
+    const MAX_BLAST_SPEED = 3000;
+    if (speed > MAX_BLAST_SPEED) {
+      const s = MAX_BLAST_SPEED / speed;
+      b.vx *= s;
+      b.vy *= s;
+    }
   }
 }
