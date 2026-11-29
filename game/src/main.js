@@ -378,6 +378,9 @@ function applyShot(shot) {
     spawnPart(game, 'ball', game.width / 2 + 260, game.groundY - 360, 0);
     spawnPart(game, 'wheel', game.width / 2 - 320, game.groundY - 260, 0);
     preStep(40);
+    // The spawns raised partsUsed: refresh the HUD so the shot shows the
+    // true count ("Parts 25") instead of the stale "Parts 21".
+    updateHud();
   } else if (shot === 'collapse') {
     // Tower Takedown with a wrecking ball already swinging into the tower.
     switchMode('tower');
@@ -386,6 +389,9 @@ function applyShot(shot) {
     const anchorY = 120;
     spawnWrecker(game, anchorX, anchorY, cx - 420, 320);
     preStep(78);
+    // The wrecker spawn raised partsUsed: refresh the HUD so the shot shows
+    // the true count ("Parts 1") instead of the stale "Parts 0".
+    updateHud();
   } else if (shot === 'build') {
     // Bridge the Gap with a real bridge: two flat metal beams resting on
     // the ledges and the pier, plus the ghost of the next plank over the gap.
