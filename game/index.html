@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crashworks — Build, Break, Repeat</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">🧱</span>
+    <div>
+      <h1>Crashworks</h1>
+      <p>Build, break, repeat — a physics sandbox</p>
+    </div>
+  </div>
+  <nav id="mode-tabs" aria-label="Game mode"></nav>
+  <div class="hud">
+    <span id="score">Score 0</span>
+    <span id="parts">Parts 0</span>
+    <button id="pause-btn" type="button">⏸ Pause</button>
+    <button id="gravity-btn" type="button">Gravity: on</button>
+    <button id="undo-btn" type="button">↩ Undo</button>
+    <button id="clear-btn" type="button">Clear</button>
+    <button id="reset-btn" type="button">Reset</button>
+  </div>
+</header>
+<div id="layout">
+  <aside id="sidebar">
+    <h2>Build toolbar</h2>
+    <p class="side-note">Pick a part, click the scene to place it. <b>R</b> rotates (<b>Shift+R</b> back), <b>1–7</b> switch parts, <b>Esc</b> grabs.</p>
+    <div id="toolbar"></div>
+    <div id="challenge-panel">
+      <h2>Challenge</h2>
+      <p id="challenge-hint"></p>
+      <button id="action-btn" type="button" style="display:none">▶ Roll the ball</button>
+    </div>
+  </aside>
+  <main id="app">
+    <canvas id="game" aria-label="Crashworks physics sandbox: build structures from wood, stone and metal, then knock them down"></canvas>
+    <div id="banner" hidden>
+      <div id="banner-stars" aria-hidden="true"></div>
+      <h2 id="banner-title"></h2>
+      <p id="banner-text"></p>
+      <button id="banner-close" type="button">Keep playing</button>
+    </div>
+  </main>
+</div>
+<footer id="statusbar">
+  <span id="status-line"></span>
+  <span class="keys">Mouse: place / drag · R: rotate · Space: pause · G: gravity · Ctrl+Z: undo · Right-click: erase</span>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

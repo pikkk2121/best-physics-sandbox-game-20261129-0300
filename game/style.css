@@ -1,0 +1,148 @@
+/* Crashworks — dark workshop chrome around a bright sky canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #1d212b;
+  color: #e8eaf0;
+  display: flex;
+  flex-direction: column;
+}
+button { font: inherit; cursor: pointer; }
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  background: #14171f;
+  border-bottom: 2px solid #2c3242;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 30px; }
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; color: #ffd32a; }
+.brand p { margin: 0; font-size: 11px; color: #9aa3b5; }
+
+#mode-tabs { display: flex; gap: 5px; }
+#mode-tabs button {
+  background: #262b38;
+  color: #cfd6e4;
+  border: 1px solid #3a4152;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#mode-tabs button:hover { background: #313747; }
+#mode-tabs button.active { background: #ffd32a; color: #1d212b; border-color: #ffd32a; }
+
+.hud { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.hud span { font-weight: 700; font-size: 13px; color: #ffd32a; white-space: nowrap; }
+.hud button {
+  background: #262b38;
+  color: #e8eaf0;
+  border: 1px solid #3a4152;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hud button:hover { background: #313747; }
+
+#layout { flex: 1 1 auto; display: flex; min-height: 0; }
+#sidebar {
+  width: 218px;
+  flex: 0 0 auto;
+  background: #222634;
+  border-right: 2px solid #2c3242;
+  padding: 12px 10px;
+  overflow-y: auto;
+}
+#sidebar h2 { margin: 2px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #9aa3b5; }
+.side-note { font-size: 12px; line-height: 1.5; color: #b9c0cf; margin: 0 0 10px; }
+
+#toolbar { display: flex; flex-direction: column; gap: 6px; }
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: #2b3040;
+  color: #e8eaf0;
+  border: 2px solid #3a4152;
+  border-radius: 9px;
+  padding: 6px 8px;
+}
+.tool:hover { border-color: #5a6378; }
+.tool.active { border-color: #ffd32a; background: #3a3420; }
+.tool canvas { flex: 0 0 auto; background: #1d212b; border-radius: 6px; }
+.tool span b { display: block; font-size: 13px; }
+.tool span i { display: block; font-style: normal; font-size: 11px; color: #9aa3b5; line-height: 1.35; }
+.tool-icon { font-size: 22px; width: 44px; text-align: center; flex: 0 0 auto; }
+
+#challenge-panel {
+  margin-top: 14px;
+  background: #2b3040;
+  border: 1px solid #3a4152;
+  border-radius: 9px;
+  padding: 10px;
+}
+#challenge-panel p { font-size: 12.5px; line-height: 1.5; margin: 0 0 8px; }
+#challenge-panel .hint { color: #9aa3b5; }
+#action-btn {
+  width: 100%;
+  background: #ffd32a;
+  color: #1d212b;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  font-weight: 800;
+}
+#action-btn:disabled { opacity: 0.45; cursor: default; }
+
+#app { flex: 1 1 auto; position: relative; min-width: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#banner {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  min-width: 380px;
+  max-width: 520px;
+  text-align: center;
+  background: rgba(20, 23, 31, 0.94);
+  border: 3px solid #ffd32a;
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+#banner.lost { border-color: #e05252; }
+#banner-stars { font-size: 34px; color: #ffd32a; letter-spacing: 6px; min-height: 40px; }
+#banner h2 { margin: 6px 0; font-size: 26px; }
+#banner p { margin: 0 0 14px; color: #cfd6e4; line-height: 1.5; }
+#banner-close {
+  background: #ffd32a;
+  color: #1d212b;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 800;
+}
+
+#statusbar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  background: #14171f;
+  border-top: 2px solid #2c3242;
+  font-size: 12px;
+  color: #9aa3b5;
+}
+#status-line { color: #e8eaf0; font-weight: 600; }
